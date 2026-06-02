@@ -1,19 +1,19 @@
 # Constructor Inline Header
 
-Este projeto fornece um cabeçalho `constructor.h` que implementa duas estruturas de dados (`_b` e `_c`) com rotinas de criação e destruição embutidas como `static inline`.
+This project provides a `constructor.h` header that implements two data structures (`_b` and `_c`) with create and destroy routines embedded as `static inline`.
 
-## Como funciona
+## How it works
 
-- `struct _a` descreve um campo gerenciado com um estado de memória (`STACKED_P`, `MALLOCED_P`, `INSTANCE_P`, `ERROR_p`).
-- `struct _b` mantém três campos de ponteiro (`_p0`, `_p1`, `_p2`) e um par de funções:
-  - `new_p` para alocar ou atribuir dados ao campo correto
-  - `delete_p` para liberar ou resetar cada campo corretamente
-- `struct _c` contém um campo `_p0` e um ponteiro para `struct _b` (`_b0`).
-- A alocação com `new_struct_c()` cria automaticamente uma instância interna de `struct _b` e marca a referência como `INSTANCE_P`.
+- `struct _a` describes a managed field with a memory state (`STACKED_P`, `MALLOCED_P`, `INSTANCE_P`, `ERROR_p`).
+- `struct _b` maintains three pointer fields (`_p0`, `_p1`, `_p2`) and a pair of functions:
+  - `new_p` to allocate or assign data to the correct field
+  - `delete_p` to free or reset each field properly
+- `struct _c` contains a field `_p0` and a pointer to `struct _b` (`_b0`).
+- Allocation with `new_struct_c()` automatically creates an internal `struct _b` instance and marks the reference as `INSTANCE_P`.
 
-## Uso
+## Usage
 
-Inclua o cabeçalho no seu código-fonte e chame as funções diretamente.
+Include the header in your source code and call the functions directly.
 
 ```c
 #include "constructor.h"
@@ -26,10 +26,10 @@ int main(void)
     if (!obj)
         return 1;
 
-    /* Atribui uma string empilhada para o campo de _c */
-    obj->_p0 = obj->new_p(obj, (u_char *)"Meu Nome:", 0, &obj->_p0);
+    /* Assign a stacked string to the _c field */
+    obj->_p0 = obj->new_p(obj, (u_char *)"My Name:", 0, &obj->_p0);
 
-    /* Atribui strings a _b0 */
+    /* Assign strings to _b0 */
     obj->_b0->_p0 = obj->_b0->new_p(obj->_b0, (u_char *)"Alessandro", 0, &obj->_b0->_p0);
     obj->_b0->_p1 = obj->_b0->new_p(obj->_b0, 0, 6, &obj->_b0->_p1);
     memcpy(obj->_b0->_p1, "Gomes", 6);
@@ -43,13 +43,17 @@ int main(void)
 }
 ```
 
-## Observações
+## Notes
 
-- `new_p` aceita um ponteiro de dados `_d`. Se `_d` for não-nulo, o campo recebe um valor "stacked".
-- Se `_d` for nulo e `__siz` for maior que zero, a função aloca memória com `malloc`.
-- `delete_struct_c()` e `delete_struct_b()` liberam corretamente todos os dados alocados e instâncias.
+- `new_p` accepts a `_d` data pointer. If `_d` is non-null, the field receives a "stacked" value.
+- If `_d` is null and `__siz` is greater than zero, the function allocates memory with `malloc`.
+- `delete_struct_c()` and `delete_struct_b()` properly free all allocated data and instances.
 
-## Arquivos
+## Files
 
-- `constructor.h`: implementação inline das rotinas de construtor/destrutor.
-- `NsVHy7ug.c`: exemplo de uso original com `main` de teste.
+- `constructor.h`: inline implementation of constructor/destructor routines.
+- `NsVHy7ug.c`: original usage example with a `main` test.
+
+## License
+
+This project is licensed under the GNU General Public License v3.0.
